@@ -1,5 +1,5 @@
 /* Hält die App am Handy bereit, auch ohne Internet. Bücher und Schlüssel liegen nicht hier. */
-const F = 'buchfink-1bee947cf1', B = 'buchfink-cover', MAX = 1200;
+const F = 'buchfink-84749ac319', B = 'buchfink-cover', MAX = 1200;
 const D = ['./', 'manifest.webmanifest', 'zxing.js', 'qrcode.js', 'figtree.woff2', 'gabarito-600.woff2', 'gabarito-800.woff2', 'icon-192.png', 'icon-512.png'];
 const BILD = /(^|\.)(ssl-images-amazon\.com|media-amazon\.com|mzstatic\.com|lustiges-taschenbuch\.de|openlibrary\.org|books\.google\.com)$/;
 const ohne = new Set();
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
     e.respondWith(caches.open(F).then(async c => await c.match(r.mode === 'navigate' ? './' : r, { ignoreSearch: true }) || fetch(r)));
     return;
   }
-  if (r.destination === 'image' && r.mode === 'no-cors' && BILD.test(u.hostname) && !ohne.has(u.hostname)) e.respondWith((async () => {
+  // Die großen Bilder der Rückseiten werden nicht aufgehoben, sie bräuchten zu viel Platz
+  if (r.destination === 'image' && r.mode === 'no-cors' && !u.pathname.includes('_SCRM_') && BILD.test(u.hostname) && !ohne.has(u.hostname)) e.respondWith((async () => {
     const c = await caches.open(B), da = await c.match(r.url);
     if (da) return da;
     try {
