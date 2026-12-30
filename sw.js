@@ -1,5 +1,5 @@
 /* Hält die App am Handy bereit, auch ohne Internet. Bücher und Schlüssel liegen nicht hier. */
-const F = 'buchfink-6a7808cf75', B = 'buchfink-cover', MAX = 1200;
+const F = 'buchfink-37298501af', B = 'buchfink-cover', MAX = 1200;
 const D = ['./', 'manifest.webmanifest', 'zxing.js', 'qrcode.js', 'figtree.woff2', 'gabarito-600.woff2', 'gabarito-800.woff2', 'icon-192.png', 'icon-512.png'];
 const BILD = /(^|\.)(ssl-images-amazon\.com|media-amazon\.com|mzstatic\.com|lustiges-taschenbuch\.de|openlibrary\.org|books\.google\.com)$/;
 const ohne = new Set();
