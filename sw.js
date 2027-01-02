@@ -1,11 +1,11 @@
 /* Hält die App am Handy bereit, auch ohne Internet. Bücher und Schlüssel liegen nicht hier. */
-const F = 'buchfink-37298501af', B = 'buchfink-cover', MAX = 1200;
+const F = 'buchfink-f04bc73d60', B = 'buchfink-cover', MAX = 1200;
 const D = ['./', 'manifest.webmanifest', 'zxing.js', 'qrcode.js', 'figtree.woff2', 'gabarito-600.woff2', 'gabarito-800.woff2', 'icon-192.png', 'icon-512.png'];
 const BILD = /(^|\.)(ssl-images-amazon\.com|media-amazon\.com|mzstatic\.com|lustiges-taschenbuch\.de|openlibrary\.org|books\.google\.com)$/;
 const ohne = new Set();
 self.addEventListener('install', e => e.waitUntil(caches.open(F).then(c => c.addAll(D.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== F && k !== B) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith('buchfink') && k !== F && k !== B) await caches.delete(k);
   const c = await caches.open(B), k = await c.keys();
   for (const r of k.slice(0, Math.max(0, k.length - MAX))) await c.delete(r);
   await self.clients.claim();
