@@ -1,7 +1,7 @@
 /* Hält die App am Handy bereit, auch ohne Internet. Bücher und Schlüssel liegen nicht hier. */
-const F = 'buchfink-f04bc73d60', B = 'buchfink-cover', MAX = 1200;
+const F = 'buchfink-60eb906b44', B = 'buchfink-cover', MAX = 1200;
 const D = ['./', 'manifest.webmanifest', 'zxing.js', 'qrcode.js', 'figtree.woff2', 'gabarito-600.woff2', 'gabarito-800.woff2', 'icon-192.png', 'icon-512.png'];
-const BILD = /(^|\.)(ssl-images-amazon\.com|media-amazon\.com|mzstatic\.com|lustiges-taschenbuch\.de|openlibrary\.org|books\.google\.com)$/;
+const BILD = /(^|\.)(ssl-images-amazon\.com|media-amazon\.com|mzstatic\.com|lustiges-taschenbuch\.de|openlibrary\.org|portal\.dnb\.de|books\.google\.com)$/;
 const ohne = new Set();
 self.addEventListener('install', e => e.waitUntil(caches.open(F).then(c => c.addAll(D.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil((async () => {
